@@ -137,6 +137,7 @@ final class ConnectionManager {
         reconnectWorkItem = nil
         isUserInitiatedDisconnect = false
         discovery.stopScan()
+        wirelessHelperServer.stop()
         state = .connecting
         connectedDevice = device
         updateStatus("\(device.displayName) 연결 중...")
@@ -326,6 +327,7 @@ extension ConnectionManager: WirelessHelperServerDelegate {
             return
         }
         discovery.stopScan()
+        wirelessHelperServer.stop()
         state = .connecting
         let host = remoteHost ?? "Wireless Helper"
         connectedDevice = DiscoveredDevice(ip: host, port: WirelessHelperServer.port, name: "무선 도우미")
