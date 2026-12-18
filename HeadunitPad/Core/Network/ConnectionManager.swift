@@ -136,6 +136,7 @@ final class ConnectionManager {
         reconnectWorkItem?.cancel()
         reconnectWorkItem = nil
         isUserInitiatedDisconnect = false
+        let preparedConnection = discovery.takePreparedConnection(ip: device.ip, port: device.port)
         discovery.stopScan()
         wirelessHelperServer.stop()
         state = .connecting
@@ -143,7 +144,11 @@ final class ConnectionManager {
         updateStatus("\(device.displayName) 연결 중...")
         installAapTransport()
         aapTransport?.configurePeer(host: device.ip, port: device.port)
-        tcpHandler.connect(host: device.ip, port: device.port)
+        if let preparedConnection = preparedConnection {
+            tcpHandler.adoptConnection(preparedConnection, host: device.ip, port: device.port)
+        } else {
+            tcpHandler.connect(host: device.ip, port: device.port)
+        }
     }
 
     func connect(to ip: String, port: UInt16 = 5277) {
