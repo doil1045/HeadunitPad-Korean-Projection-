@@ -99,6 +99,7 @@ class Discovery {
 
     private func performSubnetScan() {
         guard let networkInfo = getWiFiNetworkInfo() else {
+            isScanning = false
             print("Discovery: Could not find WiFi network info")
             DispatchQueue.main.async { [weak self] in
                 guard let self = self else { return }
