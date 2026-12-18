@@ -249,7 +249,7 @@ final class ConnectionManager {
             guard let self = self else { return }
             self.reconnectWorkItem = nil
             switch self.state {
-            case .disconnected, .error:
+            case .disconnected, .waitingForWirelessHelper, .error:
                 self.startDiscovery()
             default:
                 break
@@ -305,9 +305,11 @@ extension ConnectionManager: DiscoveryDelegate {
         case .wirelessHelper:
             state = .waitingForWirelessHelper
             updateStatus("휴대폰에서 무선 도우미를 실행해 주세요")
+            scheduleReconnectIfNeeded(reason: "무선 서버 대기 중")
         case .auto:
             state = .waitingForWirelessHelper
             updateStatus("서버가 없습니다. 무선 도우미 연결을 기다립니다...")
+            scheduleReconnectIfNeeded(reason: "서버 검색 실패")
         case .directHeadunit:
             state = .disconnected
             updateStatus("서버를 찾지 못했습니다")
