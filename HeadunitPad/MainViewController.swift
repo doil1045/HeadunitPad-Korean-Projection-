@@ -528,11 +528,11 @@ class MainViewController: UIViewController {
         let dpi = ProjectionSettings.dpi
         let effectiveDpi = ProjectionSettings.effectiveDpi
         let connectionMode = ProjectionSettings.connectionMode.title
-        let autoReconnect = ProjectionSettings.autoReconnect ? "On" : "Off"
+        let autoReconnect = ProjectionSettings.autoReconnect ? "켜짐" : "꺼짐"
 
         let alert = UIAlertController(
             title: "설정",
-            message: "변경 사항은 다음 연결부터 적용됩니다.\nMode: \(connectionMode)\nAuto reconnect: \(autoReconnect)\nOrientation: \(orientation)\nResolution: \(resolution)\nFPS: \(fps)\(fps != effectiveFps ? " (effective: \(effectiveFps))" : "")\nDPI: \(dpi)\(dpi != effectiveDpi ? " (effective: \(effectiveDpi))" : "")\nGPS: \(gpsSource)",
+            message: "변경 사항은 다음 연결부터 적용됩니다.\n연결 모드: \(connectionMode)\n자동 재연결: \(autoReconnect)\n화면 방향: \(orientation)\n해상도: \(resolution)\n프레임 속도: \(fps)\(fps != effectiveFps ? " (적용값: \(effectiveFps))" : "")\nDPI: \(dpi)\(dpi != effectiveDpi ? " (적용값: \(effectiveDpi))" : "")\nGPS 정보: \(gpsSource)",
             preferredStyle: .actionSheet
         )
 
@@ -595,7 +595,7 @@ class MainViewController: UIViewController {
         let alert = UIAlertController(title: "연결 모드", message: nil, preferredStyle: .actionSheet)
 
         for option in [ProjectionConnectionMode.auto, .wirelessHelper, .directHeadunit] {
-            let title = option == ProjectionSettings.connectionMode ? "\(option.title) (Current)" : option.title
+            let title = option == ProjectionSettings.connectionMode ? "\(option.title) (현재)" : option.title
             alert.addAction(UIAlertAction(title: title, style: .default) { [weak self] _ in
                 ProjectionSettings.connectionMode = option
                 self?.updateConnectButtonTitle()
@@ -713,12 +713,12 @@ class MainViewController: UIViewController {
     private func presentGpsMenu() {
         let alert = UIAlertController(title: "GPS 위치 정보", message: nil, preferredStyle: .actionSheet)
 
-        alert.addAction(UIAlertAction(title: ProjectionGpsSource.phone == ProjectionSettings.gpsSource ? "Use Phone GPS (Current)" : "Use Phone GPS", style: .default) { [weak self] _ in
+        alert.addAction(UIAlertAction(title: ProjectionGpsSource.phone == ProjectionSettings.gpsSource ? "휴대폰 GPS 사용 (현재)" : "휴대폰 GPS 사용", style: .default) { [weak self] _ in
             ProjectionSettings.gpsSource = .phone
             self?.presentSettingsMenu()
         })
 
-        let ipadActionTitle = ProjectionGpsSource.ipad == ProjectionSettings.gpsSource ? "Use iPad GPS (Current)" : "Use iPad GPS"
+        let ipadActionTitle = ProjectionGpsSource.ipad == ProjectionSettings.gpsSource ? "iPad GPS 사용 (현재)" : "iPad GPS 사용"
         let ipadAction = UIAlertAction(title: ipadActionTitle, style: .default) { [weak self] _ in
             ProjectionSettings.gpsSource = .ipad
             self?.locationPermissionManager.requestWhenInUseAuthorization()
@@ -739,9 +739,9 @@ class MainViewController: UIViewController {
     private func presentConnectionDetails() {
         let device = connectionManager.connectedDevice
         let details = [
-            "State: \(connectionManager.state.description)",
-            "Status: \(connectionManager.statusDetail)",
-            "기기: \(device?.displayName ?? "Unknown")",
+            "연결 상태: \(connectionManager.state.description)",
+            "상태: \(connectionManager.statusDetail)",
+            "기기: \(device?.displayName ?? "확인 불가")",
             "IP 주소: \(device?.ip ?? "Unknown")",
             "포트: \(device?.port ?? 0)"
         ].joined(separator: "\n")
