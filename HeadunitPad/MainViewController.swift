@@ -50,7 +50,7 @@ class MainViewController: UIViewController {
 
     private let subtitleLabel: UILabel = {
         let label = UILabel()
-        label.text = "Android Auto for iPad"
+        label.text = "iPad용 Android Auto"
         label.font = .systemFont(ofSize: 20, weight: .regular)
         label.textColor = .lightGray
         label.textAlignment = .center
@@ -60,7 +60,7 @@ class MainViewController: UIViewController {
 
     private let statusLabel: UILabel = {
         let label = UILabel()
-        label.text = "Ready to connect"
+        label.text = "연결할 준비가 되었습니다"
         label.font = .systemFont(ofSize: 16, weight: .medium)
         label.textColor = .gray
         label.textAlignment = .center
@@ -81,7 +81,7 @@ class MainViewController: UIViewController {
     }()
 
     private let activityIndicator: UIActivityIndicatorView = {
-        let indicator = UIActivityIndicatorView(style: .large)
+        let indicator = UIActivityIndicatorView(style: .whiteLarge)
         indicator.hidesWhenStopped = true
         indicator.translatesAutoresizingMaskIntoConstraints = false
         return indicator
@@ -315,7 +315,7 @@ class MainViewController: UIViewController {
             subtitleLabel.isHidden = false
             statusLabel.isHidden = false
             statusLabel.text = connectionManager.statusDetail
-            statusLabel.textColor = .tertiaryLabel
+            statusLabel.textColor = .gray
             connectButton.isHidden = false
             connectButton.isEnabled = true
             updateConnectButtonTitle()
@@ -331,7 +331,7 @@ class MainViewController: UIViewController {
             subtitleLabel.isHidden = false
             statusLabel.isHidden = false
             statusLabel.text = connectionManager.statusDetail
-            statusLabel.textColor = .secondaryLabel
+            statusLabel.textColor = .lightGray
             connectButton.isHidden = true
             manualIPButton.isHidden = true
             disconnectButton.isHidden = true
@@ -345,7 +345,7 @@ class MainViewController: UIViewController {
             subtitleLabel.isHidden = false
             statusLabel.isHidden = false
             statusLabel.text = connectionManager.statusDetail
-            statusLabel.textColor = .secondaryLabel
+            statusLabel.textColor = .lightGray
             connectButton.isHidden = true
             manualIPButton.isHidden = true
             disconnectButton.isHidden = false
@@ -359,7 +359,7 @@ class MainViewController: UIViewController {
             subtitleLabel.isHidden = false
             statusLabel.isHidden = false
             statusLabel.text = connectionManager.statusDetail
-            statusLabel.textColor = .secondaryLabel
+            statusLabel.textColor = .lightGray
             connectButton.isHidden = true
             manualIPButton.isHidden = true
             disconnectButton.isHidden = true
@@ -402,7 +402,7 @@ class MainViewController: UIViewController {
             subtitleLabel.isHidden = false
             statusLabel.isHidden = false
             statusLabel.text = connectionManager.statusDetail
-            statusLabel.textColor = .secondaryLabel
+            statusLabel.textColor = .lightGray
             connectButton.isHidden = true
             manualIPButton.isHidden = true
             disconnectButton.isHidden = true
@@ -434,11 +434,11 @@ class MainViewController: UIViewController {
         let title: String
         switch ProjectionSettings.connectionMode {
         case .auto:
-            title = "Wireless: Auto Connect"
+            title = "무선 자동 연결"
         case .wirelessHelper:
-            title = "Wireless: Start Helper"
+            title = "무선 도우미 시작"
         case .directHeadunit:
-            title = "Wireless: Scan Headunit"
+            title = "헤드유닛 검색"
         }
         connectButton.setTitle(title, for: .normal)
     }
@@ -833,7 +833,7 @@ extension MainViewController: ConnectionManagerDelegate {
     func connectionManager(_ manager: ConnectionManager, didDiscoverDevice device: DiscoveredDevice) {
         if manager.discoveredDevices.count == 1 {
             statusLabel.text = "Found: \(device.displayName)"
-            statusLabel.textColor = .systemBlue
+            statusLabel.textColor = .blue
         }
 
         let alert = UIAlertController(title: "Device Found",
