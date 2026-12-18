@@ -110,7 +110,11 @@ class Discovery {
         print("Discovery: Using local IP \(networkInfo.ip) on subnet \(networkInfo.subnet)")
 
         let group = DispatchGroup()
+        let concurrencyLimit = DispatchSemaphore(value: 24)
+        let scanQueue = DispatchQueue.global(qos: .userInitiated)
 
+        // Keep the number of simultaneous TCP probes bounded. Starting 254
+        // NWConnections at once can exhaust sockets and memory on older iPads.
         for i in 1...254 {
             let ip = "\(networkInfo.subnet).\(i)"
 
@@ -119,15 +123,24 @@ class Discovery {
             }
 
             group.enter()
-            checkHost(ip: ip) { [weak self] success, foundIP, foundPort in
-                if success, let foundIP = foundIP, let foundPort = foundPort {
-                    let name = foundPort == Discovery.launcherPort ? "Wireless Helper at \(foundIP)" : nil
-                    let device = DiscoveredDevice(ip: foundIP, port: foundPort, name: name)
-                    DispatchQueue.main.async {
-                        self?.delegate?.discoveryDidFindDevice(device)
-                    }
+            scanQueue.async { [weak self] in
+                concurrencyLimit.wait()
+                guard let self = self else {
+                    concurrencyLimit.signal()
+                    group.leave()
+                    return
                 }
-                group.leave()
+                self.checkHost(ip: ip) { success, foundIP, foundPort in
+                    if success, let foundIP = foundIP, let foundPort = foundPort {
+                        let name = foundPort == Discovery.launcherPort ? "Wireless Helper at \(foundIP)" : nil
+                        let device = DiscoveredDevice(ip: foundIP, port: foundPort, name: name)
+                        DispatchQueue.main.async {
+                            self.delegate?.discoveryDidFindDevice(device)
+                        }
+                    }
+                    concurrencyLimit.signal()
+                    group.leave()
+                }
             }
         }
 
