@@ -58,8 +58,6 @@ class MainViewController: UIViewController {
         return label
     }()
 
-    private static let wiredConnectTitle = "Wired: Connect via USB"
-
     private let statusLabel: UILabel = {
         let label = UILabel()
         label.text = "Ready to connect"
@@ -111,13 +109,6 @@ class MainViewController: UIViewController {
         button.layer.borderColor = UIColor.lightGray.cgColor
         button.translatesAutoresizingMaskIntoConstraints = false
         button.addTarget(self, action: #selector(manualIPButtonTapped), for: .touchUpInside)
-        return button
-    }()
-
-    // USB controls are intentionally disabled in this Wi-Fi-only build.
-    private lazy var usbProbeButton: UIButton = {
-        let button = UIButton(type: .system)
-        button.isHidden = true
         return button
     }()
 
@@ -329,7 +320,6 @@ class MainViewController: UIViewController {
             connectButton.isEnabled = true
             updateConnectButtonTitle()
             manualIPButton.isHidden = false
-            usbProbeButton.isHidden = false
             disconnectButton.isHidden = true
             activityIndicator.stopAnimating()
 
@@ -344,7 +334,6 @@ class MainViewController: UIViewController {
             statusLabel.textColor = .secondaryLabel
             connectButton.isHidden = true
             manualIPButton.isHidden = true
-            usbProbeButton.isHidden = true
             disconnectButton.isHidden = true
             activityIndicator.startAnimating()
 
@@ -359,7 +348,6 @@ class MainViewController: UIViewController {
             statusLabel.textColor = .secondaryLabel
             connectButton.isHidden = true
             manualIPButton.isHidden = true
-            usbProbeButton.isHidden = true
             disconnectButton.isHidden = false
             activityIndicator.startAnimating()
 
@@ -374,7 +362,6 @@ class MainViewController: UIViewController {
             statusLabel.textColor = .secondaryLabel
             connectButton.isHidden = true
             manualIPButton.isHidden = true
-            usbProbeButton.isHidden = !connectionManager.usbProbeState.isRunning
             disconnectButton.isHidden = true
             activityIndicator.startAnimating()
 
@@ -389,7 +376,6 @@ class MainViewController: UIViewController {
             statusLabel.textColor = UIColor.blue
             connectButton.isHidden = true
             manualIPButton.isHidden = true
-            usbProbeButton.isHidden = true
             disconnectButton.isHidden = false
             activityIndicator.startAnimating()
 
@@ -404,7 +390,6 @@ class MainViewController: UIViewController {
             statusLabel.textColor = UIColor.green
             connectButton.isHidden = true
             manualIPButton.isHidden = true
-            usbProbeButton.isHidden = true
             disconnectButton.isHidden = true
             activityIndicator.stopAnimating()
 
@@ -420,7 +405,6 @@ class MainViewController: UIViewController {
             statusLabel.textColor = .secondaryLabel
             connectButton.isHidden = true
             manualIPButton.isHidden = true
-            usbProbeButton.isHidden = true
             disconnectButton.isHidden = true
             activityIndicator.startAnimating()
 
@@ -438,7 +422,6 @@ class MainViewController: UIViewController {
             connectButton.isEnabled = true
             updateConnectButtonTitle()
             manualIPButton.isHidden = false
-            usbProbeButton.isHidden = false
             disconnectButton.isHidden = true
             activityIndicator.stopAnimating()
         }
@@ -531,34 +514,6 @@ class MainViewController: UIViewController {
         present(alert, animated: true)
     }
 
-    @objc private func usbProbeButtonTapped() {
-        if connectionManager.usbProbeState.isRunning {
-            connectionManager.stopUSBProbe()
-            return
-        }
-        guard case .missing = USBHostEntitlements.current() else {
-            connectionManager.startUSBProbe()
-            return
-        }
-        presentMissingUSBEntitlementsAlert()
-    }
-
-    /// Without the entitlements libusb simply enumerates nothing, which reads as
-    /// "no phone attached" and sends people looking for a cable fault they do not
-    /// have. Say what is actually wrong instead of starting a doomed attempt.
-    private func presentMissingUSBEntitlementsAlert() {
-        let alert = UIAlertController(
-            title: "Wired USB Needs TrollStore",
-            message: "This copy of HeadunitPad was installed without the USB Host "
-                + "entitlements, so it cannot talk to the phone over the cable. "
-                + "Install the TrollStore IPA to use the wired connection. "
-                + "Wireless Android Auto works either way.",
-            preferredStyle: .alert
-        )
-        alert.addAction(UIAlertAction(title: "OK", style: .cancel))
-        present(alert, animated: true)
-    }
-
     @objc private func disconnectButtonTapped() {
         connectionManager.disconnect()
     }
@@ -628,12 +583,6 @@ class MainViewController: UIViewController {
         if connectionManager.state == .running {
             alert.addAction(UIAlertAction(title: "Connection Details", style: .default) { [weak self] _ in
                 self?.presentConnectionDetails()
-            })
-            alert.addAction(UIAlertAction(title: "Open Video-Only Window", style: .default) { [weak self] _ in
-                self?.openVideoOnlyWindow()
-            })
-            alert.addAction(UIAlertAction(title: "Open Trackpad Window", style: .default) { [weak self] _ in
-                self?.openTrackpadWindow()
             })
             alert.addAction(UIAlertAction(title: "Disconnect", style: .destructive) { [weak self] _ in
                 self?.connectionManager.disconnect()
@@ -819,48 +768,6 @@ class MainViewController: UIViewController {
         present(alert, animated: true)
     }
 
-    private func updateUSBProbeUI(_ state: USBProbeState) {
-        switch state {
-        case .idle:
-            usbProbeButton.configuration?.title = Self.wiredConnectTitle
-        case .running(let status):
-            usbProbeButton.configuration?.title = "Cancel Wired Connection"
-            connectButton.isEnabled = false
-            manualIPButton.isEnabled = false
-            statusLabel.text = status
-            statusLabel.textColor = .systemBlue
-            activityIndicator.startAnimating()
-        case .succeeded:
-            // No alert on success: the video has just appeared and an alert would
-            // cover it. Settings > Diagnostics still has the full report.
-            finishUSBProbeUI(status: "Android Auto is running over USB", color: .systemGreen)
-        case .failed(let message):
-            finishUSBProbeUI(status: message, color: .systemRed)
-            presentUSBProbeResult(title: "Wired Connection Failed")
-        case .cancelled:
-            finishUSBProbeUI(status: "Wired connection cancelled", color: .secondaryLabel)
-        }
-    }
-
-    private func finishUSBProbeUI(status: String, color: UIColor) {
-        usbProbeButton.configuration?.title = Self.wiredConnectTitle
-        connectButton.isEnabled = true
-        manualIPButton.isEnabled = true
-        statusLabel.text = status
-        statusLabel.textColor = color
-        activityIndicator.stopAnimating()
-    }
-
-    private func presentUSBProbeResult(title: String) {
-        let details = combinedDiagnosticLines().joined(separator: "\n")
-        let alert = UIAlertController(title: title, message: details, preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: "Copy Diagnostics", style: .default) { [weak self] _ in
-            UIPasteboard.general.string = self?.combinedDiagnosticLines().joined(separator: "\n")
-        })
-        alert.addAction(UIAlertAction(title: "Close", style: .cancel))
-        present(alert, animated: true)
-    }
-
     private func combinedDiagnosticLines() -> [String] {
         connectionManager.diagnosticLines()
             + [""]
@@ -872,26 +779,6 @@ class MainViewController: UIViewController {
             popover.sourceView = settingsButton
             popover.sourceRect = settingsButton.bounds
             popover.permittedArrowDirections = [.up, .down]
-        }
-    }
-
-    private func openVideoOnlyWindow() {
-        let activity = NSUserActivity(activityType: AppDelegate.videoOnlyWindowActivityType)
-        activity.title = "HeadunitPad Video Only"
-        UIApplication.shared.requestSceneSessionActivation(nil, userActivity: activity, options: nil) { error in
-            print("MainViewController: Failed to open video-only window: \(error)")
-        }
-        connectionManager.requestVideoRecoveryForNewDisplay()
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) { [weak self] in
-            self?.connectionManager.requestVideoRecoveryForNewDisplay()
-        }
-    }
-
-    private func openTrackpadWindow() {
-        let activity = NSUserActivity(activityType: AppDelegate.trackpadWindowActivityType)
-        activity.title = "HeadunitPad Trackpad"
-        UIApplication.shared.requestSceneSessionActivation(nil, userActivity: activity, options: nil) { error in
-            print("MainViewController: Failed to open trackpad window: \(error)")
         }
     }
 
@@ -974,7 +861,4 @@ extension MainViewController: ConnectionManagerDelegate {
         audioPlayer.playPCM(data, on: channel)
     }
 
-    func connectionManager(_ manager: ConnectionManager, didChangeUSBProbeState state: USBProbeState) {
-        updateUSBProbeUI(state)
-    }
 }
