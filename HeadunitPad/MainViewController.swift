@@ -126,8 +126,6 @@ class MainViewController: UIViewController {
 
     // MARK: - Lifecycle
 
-    // MARK: - Lifecycle
-
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
@@ -285,7 +283,6 @@ class MainViewController: UIViewController {
             manualIPButton.topAnchor.constraint(equalTo: connectButton.bottomAnchor, constant: 16),
             manualIPButton.widthAnchor.constraint(equalToConstant: connectControlWidth),
 
-            // Wired USB Probe Button
             // Disconnect Button
             disconnectButton.centerXAnchor.constraint(equalTo: view.centerXAnchor),
             disconnectButton.topAnchor.constraint(equalTo: statusLabel.bottomAnchor, constant: 48),
@@ -496,8 +493,8 @@ class MainViewController: UIViewController {
     }
 
     @objc private func manualIPButtonTapped() {
-        let alert = UIAlertController(title: "Enter IP Address",
-                                      message: "Enter the IP address of your Android phone or headunit server",
+        let alert = UIAlertController(title: "IP 주소 입력",
+                                      message: "Android 휴대폰 또는 헤드유닛 서버의 IP 주소를 입력하세요",
                                       preferredStyle: .alert)
 
         alert.addTextField { textField in
@@ -505,8 +502,8 @@ class MainViewController: UIViewController {
             textField.keyboardType = .decimalPad
         }
 
-        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
-        alert.addAction(UIAlertAction(title: "Connect", style: .default) { [weak self] _ in
+        alert.addAction(UIAlertAction(title: "취소", style: .cancel))
+        alert.addAction(UIAlertAction(title: "연결", style: .default) { [weak self] _ in
             guard let ip = alert.textFields?.first?.text, !ip.isEmpty else { return }
             self?.connectionManager.connect(to: ip, port: Discovery.headunitPort)
         })
@@ -534,68 +531,68 @@ class MainViewController: UIViewController {
         let autoReconnect = ProjectionSettings.autoReconnect ? "On" : "Off"
 
         let alert = UIAlertController(
-            title: "Settings",
+            title: "설정",
             message: "Changes apply on next connection.\nMode: \(connectionMode)\nAuto reconnect: \(autoReconnect)\nOrientation: \(orientation)\nResolution: \(resolution)\nFPS: \(fps)\(fps != effectiveFps ? " (effective: \(effectiveFps))" : "")\nDPI: \(dpi)\(dpi != effectiveDpi ? " (effective: \(effectiveDpi))" : "")\nGPS: \(gpsSource)",
             preferredStyle: .actionSheet
         )
 
-        alert.addAction(UIAlertAction(title: "Connection Mode", style: .default) { [weak self] _ in
+        alert.addAction(UIAlertAction(title: "연결 모드", style: .default) { [weak self] _ in
             self?.presentConnectionModeMenu()
         })
 
-        let autoReconnectTitle = ProjectionSettings.autoReconnect ? "Auto Reconnect: On" : "Auto Reconnect: Off"
+        let autoReconnectTitle = ProjectionSettings.autoReconnect ? "자동 재연결: 켜짐" : "자동 재연결: 꺼짐"
         alert.addAction(UIAlertAction(title: autoReconnectTitle, style: .default) { [weak self] _ in
             ProjectionSettings.autoReconnect.toggle()
             self?.updateConnectButtonTitle()
             self?.presentSettingsMenu()
         })
 
-        alert.addAction(UIAlertAction(title: "Orientation", style: .default) { [weak self] _ in
+        alert.addAction(UIAlertAction(title: "화면 방향", style: .default) { [weak self] _ in
             self?.presentOrientationMenu()
         })
 
-        alert.addAction(UIAlertAction(title: "Resolution", style: .default) { [weak self] _ in
+        alert.addAction(UIAlertAction(title: "해상도", style: .default) { [weak self] _ in
             self?.presentResolutionMenu()
         })
 
-        alert.addAction(UIAlertAction(title: "FPS", style: .default) { [weak self] _ in
+        alert.addAction(UIAlertAction(title: "프레임 속도", style: .default) { [weak self] _ in
             self?.presentFpsMenu()
         })
 
-        alert.addAction(UIAlertAction(title: "DPI", style: .default) { [weak self] _ in
+        alert.addAction(UIAlertAction(title: "DPI 설정", style: .default) { [weak self] _ in
             self?.presentDpiMenu()
         })
 
-        let gpsAction = UIAlertAction(title: "GPS Source", style: .default) { [weak self] _ in
+        let gpsAction = UIAlertAction(title: "GPS 위치 정보", style: .default) { [weak self] _ in
             self?.presentGpsMenu()
         }
         gpsAction.isEnabled = ProjectionSettings.supportsCellularIpad()
         alert.addAction(gpsAction)
 
-        alert.addAction(UIAlertAction(title: "Diagnostics", style: .default) { [weak self] _ in
+        alert.addAction(UIAlertAction(title: "진단 정보", style: .default) { [weak self] _ in
             self?.presentDiagnostics()
         })
 
         if !ProjectionSettings.supportsCellularIpad() {
-            alert.addAction(UIAlertAction(title: "GPS Source: Phone only (non-cellular iPad)", style: .default))
+            alert.addAction(UIAlertAction(title: "GPS 위치 정보: 휴대폰만 사용 (Wi-Fi 전용 iPad)", style: .default))
         }
 
         if connectionManager.state == .running {
-            alert.addAction(UIAlertAction(title: "Connection Details", style: .default) { [weak self] _ in
+            alert.addAction(UIAlertAction(title: "연결 정보", style: .default) { [weak self] _ in
                 self?.presentConnectionDetails()
             })
-            alert.addAction(UIAlertAction(title: "Disconnect", style: .destructive) { [weak self] _ in
+            alert.addAction(UIAlertAction(title: "연결 해제", style: .destructive) { [weak self] _ in
                 self?.connectionManager.disconnect()
             })
         }
 
-        alert.addAction(UIAlertAction(title: "Close", style: .cancel))
+        alert.addAction(UIAlertAction(title: "닫기", style: .cancel))
         configurePopoverSource(for: alert)
         present(alert, animated: true)
     }
 
     private func presentConnectionModeMenu() {
-        let alert = UIAlertController(title: "Connection Mode", message: nil, preferredStyle: .actionSheet)
+        let alert = UIAlertController(title: "연결 모드", message: nil, preferredStyle: .actionSheet)
 
         for option in [ProjectionConnectionMode.auto, .wirelessHelper, .directHeadunit] {
             let title = option == ProjectionSettings.connectionMode ? "\(option.title) (Current)" : option.title
@@ -607,7 +604,7 @@ class MainViewController: UIViewController {
             })
         }
 
-        alert.addAction(UIAlertAction(title: "Back", style: .cancel) { [weak self] _ in
+        alert.addAction(UIAlertAction(title: "뒤로", style: .cancel) { [weak self] _ in
             self?.presentSettingsMenu()
         })
 
@@ -616,7 +613,7 @@ class MainViewController: UIViewController {
     }
 
     private func presentResolutionMenu() {
-        let alert = UIAlertController(title: "Resolution", message: nil, preferredStyle: .actionSheet)
+        let alert = UIAlertController(title: "해상도", message: nil, preferredStyle: .actionSheet)
 
         let orientation = ProjectionSettings.orientation
         let options = ProjectionSettings.availableResolutions(for: orientation)
@@ -630,7 +627,7 @@ class MainViewController: UIViewController {
             })
         }
 
-        alert.addAction(UIAlertAction(title: "Back", style: .cancel) { [weak self] _ in
+        alert.addAction(UIAlertAction(title: "뒤로", style: .cancel) { [weak self] _ in
             self?.presentSettingsMenu()
         })
 
@@ -639,7 +636,7 @@ class MainViewController: UIViewController {
     }
 
     private func presentOrientationMenu() {
-        let alert = UIAlertController(title: "Orientation", message: nil, preferredStyle: .actionSheet)
+        let alert = UIAlertController(title: "화면 방향", message: nil, preferredStyle: .actionSheet)
 
         for option in [ProjectionOrientation.landscape, .portrait] {
             let title = option == ProjectionSettings.orientation ? "\(option.title) (Current)" : option.title
@@ -650,7 +647,7 @@ class MainViewController: UIViewController {
             })
         }
 
-        alert.addAction(UIAlertAction(title: "Back", style: .cancel) { [weak self] _ in
+        alert.addAction(UIAlertAction(title: "뒤로", style: .cancel) { [weak self] _ in
             self?.presentSettingsMenu()
         })
 
@@ -659,7 +656,7 @@ class MainViewController: UIViewController {
     }
 
     private func presentFpsMenu() {
-        let alert = UIAlertController(title: "FPS", message: nil, preferredStyle: .actionSheet)
+        let alert = UIAlertController(title: "프레임 속도", message: nil, preferredStyle: .actionSheet)
 
         for option in [ProjectionFpsLimit.fps30, .fps60] {
             let title = option == ProjectionSettings.fpsLimit ? "\(option.title) (Current)" : option.title
@@ -669,7 +666,7 @@ class MainViewController: UIViewController {
             })
         }
 
-        alert.addAction(UIAlertAction(title: "Back", style: .cancel) { [weak self] _ in
+        alert.addAction(UIAlertAction(title: "뒤로", style: .cancel) { [weak self] _ in
             self?.presentSettingsMenu()
         })
 
@@ -679,7 +676,7 @@ class MainViewController: UIViewController {
 
     private func presentDpiMenu() {
         let alert = UIAlertController(
-            title: "DPI",
+            title: "DPI 설정",
             message: "Enter custom DPI (\(ProjectionSettings.minDpi)-\(ProjectionSettings.maxDpi)).",
             preferredStyle: .alert
         )
@@ -690,7 +687,7 @@ class MainViewController: UIViewController {
             textField.text = "\(ProjectionSettings.dpi)"
         }
 
-        alert.addAction(UIAlertAction(title: "Save", style: .default) { [weak self, weak alert] _ in
+        alert.addAction(UIAlertAction(title: "저장", style: .default) { [weak self, weak alert] _ in
             guard let raw = alert?.textFields?.first?.text,
                   let value = Int(raw) else {
                 self?.presentSettingsMenu()
@@ -701,12 +698,12 @@ class MainViewController: UIViewController {
             self?.presentSettingsMenu()
         })
 
-        alert.addAction(UIAlertAction(title: "Reset Default", style: .destructive) { [weak self] _ in
+        alert.addAction(UIAlertAction(title: "기본값으로 초기화", style: .destructive) { [weak self] _ in
             ProjectionSettings.resetDpiToDefault()
             self?.presentSettingsMenu()
         })
 
-        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel) { [weak self] _ in
+        alert.addAction(UIAlertAction(title: "취소", style: .cancel) { [weak self] _ in
             self?.presentSettingsMenu()
         })
 
@@ -714,7 +711,7 @@ class MainViewController: UIViewController {
     }
 
     private func presentGpsMenu() {
-        let alert = UIAlertController(title: "GPS Source", message: nil, preferredStyle: .actionSheet)
+        let alert = UIAlertController(title: "GPS 위치 정보", message: nil, preferredStyle: .actionSheet)
 
         alert.addAction(UIAlertAction(title: ProjectionGpsSource.phone == ProjectionSettings.gpsSource ? "Use Phone GPS (Current)" : "Use Phone GPS", style: .default) { [weak self] _ in
             ProjectionSettings.gpsSource = .phone
@@ -731,7 +728,7 @@ class MainViewController: UIViewController {
         ipadAction.isEnabled = ProjectionSettings.supportsCellularIpad()
         alert.addAction(ipadAction)
 
-        alert.addAction(UIAlertAction(title: "Back", style: .cancel) { [weak self] _ in
+        alert.addAction(UIAlertAction(title: "뒤로", style: .cancel) { [weak self] _ in
             self?.presentSettingsMenu()
         })
 
@@ -749,20 +746,20 @@ class MainViewController: UIViewController {
             "Port: \(device?.port ?? 0)"
         ].joined(separator: "\n")
 
-        let alert = UIAlertController(title: "Connection", message: details, preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: "Close", style: .cancel))
+        let alert = UIAlertController(title: "연결 정보", message: details, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "닫기", style: .cancel))
         present(alert, animated: true)
     }
 
     private func presentDiagnostics() {
         let alert = UIAlertController(
-            title: "Diagnostics",
+            title: "진단 정보",
             message: combinedDiagnosticLines().joined(separator: "\n"),
             preferredStyle: .alert
         )
 
-        alert.addAction(UIAlertAction(title: "Close", style: .cancel))
-        alert.addAction(UIAlertAction(title: "Copy", style: .default) { [weak self] _ in
+        alert.addAction(UIAlertAction(title: "닫기", style: .cancel))
+        alert.addAction(UIAlertAction(title: "복사", style: .default) { [weak self] _ in
             UIPasteboard.general.string = self?.combinedDiagnosticLines().joined(separator: "\n")
         })
         present(alert, animated: true)
@@ -836,15 +833,15 @@ extension MainViewController: ConnectionManagerDelegate {
             statusLabel.textColor = .blue
         }
 
-        let alert = UIAlertController(title: "Device Found",
+        let alert = UIAlertController(title: "기기 발견",
                                       message: "Would you like to connect to \(device.displayName)?",
                                       preferredStyle: .alert)
 
-        alert.addAction(UIAlertAction(title: "Connect", style: .default) { [weak self] _ in
+        alert.addAction(UIAlertAction(title: "연결", style: .default) { [weak self] _ in
             self?.connectionManager.connect(to: device)
         })
 
-        alert.addAction(UIAlertAction(title: "Continue Scanning", style: .cancel))
+        alert.addAction(UIAlertAction(title: "계속 검색", style: .cancel))
 
         present(alert, animated: true)
     }
