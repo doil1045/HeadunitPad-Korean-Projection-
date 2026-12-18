@@ -85,9 +85,9 @@ enum ProjectionGpsSource: Int {
     var title: String {
         switch self {
         case .phone:
-            return "Use Phone GPS"
+            return "휴대폰 GPS 사용"
         case .ipad:
-            return "Use iPad GPS"
+            return "iPad GPS 사용"
         }
     }
 }
@@ -99,9 +99,9 @@ enum ProjectionOrientation: Int {
     var title: String {
         switch self {
         case .landscape:
-            return "Landscape"
+            return "가로 모드"
         case .portrait:
-            return "Portrait"
+            return "세로 모드"
         }
     }
 }
@@ -114,11 +114,11 @@ enum ProjectionConnectionMode: Int {
     var title: String {
         switch self {
         case .auto:
-            return "Auto"
+            return "자동 연결"
         case .wirelessHelper:
-            return "Wireless Helper"
+            return "무선 도우미"
         case .directHeadunit:
-            return "Direct Headunit Server"
+            return "헤드유닛 서버 직접 연결"
         }
     }
 }
