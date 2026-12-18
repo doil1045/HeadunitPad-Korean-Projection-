@@ -163,7 +163,6 @@ class Discovery {
         let endpoint = NWEndpoint.hostPort(host: NWEndpoint.Host(ip), port: NWEndpoint.Port(rawValue: port)!)
 
         let parameters = NWParameters.tcp
-        parameters.prohibitExpensivePaths = true
 
         let connection = NWConnection(to: endpoint, using: parameters)
         let probeId = UUID()
