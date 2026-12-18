@@ -8,29 +8,21 @@
 
 /* Begin PBXBuildFile section */
 		8AAEAAEFAB8BE6DC23321C48 /* Pods_HeadunitPad.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BFD3A5C41BAB9748091B8410 /* Pods_HeadunitPad.framework */; };
-		A0A00000000000000000000D /* AndroidOpenAccessory.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0A00000000000000000000E /* AndroidOpenAccessory.swift */; };
-		A0A00000000000000000000F /* USBHostKit in Frameworks */ = {isa = PBXBuildFile; productRef = D4C8A6E0F1B2435C9A7D8E12 /* USBHostKit */; };
 		B5B000000000000000000001 /* ByteStreamConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5B000000000000000000003 /* ByteStreamConnection.swift */; };
 		B5B000000000000000000002 /* TcpHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5B000000000000000000004 /* TcpHandler.swift */; };
-		B5B000000000000000000005 /* USBAccessoryConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5B000000000000000000006 /* USBAccessoryConnection.swift */; };
 		C6B000000000000000000001 /* AapMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6B000000000000000000003 /* AapMessage.swift */; };
 		C6B000000000000000000002 /* Channel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6B000000000000000000004 /* Channel.swift */; };
 		D7B000000000000000000001 /* H264NALParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7B000000000000000000002 /* H264NALParser.swift */; };
-		E8B000000000000000000001 /* USBHostEntitlements.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8B000000000000000000002 /* USBHostEntitlements.swift */; };
-		D4C8A6E0F1B2435C9A7D8E10 /* USBHostKit in Frameworks */ = {isa = PBXBuildFile; productRef = D4C8A6E0F1B2435C9A7D8E12 /* USBHostKit */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		62EB88A32F935A6900D2526F /* HeadunitPad.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HeadunitPad.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A0A000000000000000000001 /* HeadunitPadTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HeadunitPadTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		A0A00000000000000000000E /* AndroidOpenAccessory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeadunitPad/Core/USB/AndroidOpenAccessory.swift; sourceTree = SOURCE_ROOT; };
 		B5B000000000000000000003 /* ByteStreamConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeadunitPad/Core/Network/ByteStreamConnection.swift; sourceTree = SOURCE_ROOT; };
 		B5B000000000000000000004 /* TcpHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeadunitPad/Core/Network/TcpHandler.swift; sourceTree = SOURCE_ROOT; };
-		B5B000000000000000000006 /* USBAccessoryConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeadunitPad/Core/USB/USBAccessoryConnection.swift; sourceTree = SOURCE_ROOT; };
 		C6B000000000000000000003 /* AapMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeadunitPad/Core/AAP/AapMessage.swift; sourceTree = SOURCE_ROOT; };
 		C6B000000000000000000004 /* Channel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeadunitPad/Core/AAP/Protocol/Channel.swift; sourceTree = SOURCE_ROOT; };
 		D7B000000000000000000002 /* H264NALParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeadunitPad/Core/Video/H264NALParser.swift; sourceTree = SOURCE_ROOT; };
-		E8B000000000000000000002 /* USBHostEntitlements.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeadunitPad/Core/USB/USBHostEntitlements.swift; sourceTree = SOURCE_ROOT; };
 		A4C8F5B6582F6D160A3B1E70 /* Pods-HeadunitPad.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-HeadunitPad.release.xcconfig"; path = "Target Support Files/Pods-HeadunitPad/Pods-HeadunitPad.release.xcconfig"; sourceTree = "<group>"; };
 		BFD3A5C41BAB9748091B8410 /* Pods_HeadunitPad.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_HeadunitPad.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		F905FD5D0DB5B38B0AFB8A40 /* Pods-HeadunitPad.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-HeadunitPad.debug.xcconfig"; path = "Target Support Files/Pods-HeadunitPad/Pods-HeadunitPad.debug.xcconfig"; sourceTree = "<group>"; };
@@ -68,7 +60,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				8AAEAAEFAB8BE6DC23321C48 /* Pods_HeadunitPad.framework in Frameworks */,
-				D4C8A6E0F1B2435C9A7D8E10 /* USBHostKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -76,7 +67,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A0A00000000000000000000F /* USBHostKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -142,7 +132,6 @@
 			);
 			name = HeadunitPad;
 			packageProductDependencies = (
-				D4C8A6E0F1B2435C9A7D8E12 /* USBHostKit */,
 			);
 			productName = HeadunitPad;
 			productReference = 62EB88A32F935A6900D2526F /* HeadunitPad.app */;
@@ -165,7 +154,6 @@
 			);
 			name = HeadunitPadTests;
 			packageProductDependencies = (
-				D4C8A6E0F1B2435C9A7D8E12 /* USBHostKit */,
 			);
 			productName = HeadunitPadTests;
 			productReference = A0A000000000000000000001 /* HeadunitPadTests.xctest */;
@@ -199,7 +187,6 @@
 			mainGroup = 62EB889A2F935A6900D2526F;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				D4C8A6E0F1B2435C9A7D8E11 /* XCRemoteSwiftPackageReference "TrollUSBHostKit" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 62EB88A42F935A6900D2526F /* Products */;
@@ -287,14 +274,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A0A00000000000000000000D /* AndroidOpenAccessory.swift in Sources */,
 				B5B000000000000000000001 /* ByteStreamConnection.swift in Sources */,
 				B5B000000000000000000002 /* TcpHandler.swift in Sources */,
-				B5B000000000000000000005 /* USBAccessoryConnection.swift in Sources */,
 				C6B000000000000000000001 /* AapMessage.swift in Sources */,
 				C6B000000000000000000002 /* Channel.swift in Sources */,
 				D7B000000000000000000001 /* H264NALParser.swift in Sources */,
-				E8B000000000000000000001 /* USBHostEntitlements.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -335,13 +319,11 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = HeadunitPad/HeadunitPad.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 5NMV3622HL;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = HeadunitPad/Info.plist;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
@@ -367,13 +349,11 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = HeadunitPad/HeadunitPad.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 5NMV3622HL;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = HeadunitPad/Info.plist;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
@@ -542,24 +522,9 @@
 		};
 /* End XCConfigurationList section */
 
-/* Begin XCRemoteSwiftPackageReference section */
-		D4C8A6E0F1B2435C9A7D8E11 /* XCRemoteSwiftPackageReference "TrollUSBHostKit" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/andyching168/TrollUSBHostKit.git";
-			requirement = {
-				kind = exactVersion;
-				version = 0.1.3;
-			};
-		};
-/* End XCRemoteSwiftPackageReference section */
 
-/* Begin XCSwiftPackageProductDependency section */
-		D4C8A6E0F1B2435C9A7D8E12 /* USBHostKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = D4C8A6E0F1B2435C9A7D8E11 /* XCRemoteSwiftPackageReference "TrollUSBHostKit" */;
-			productName = USBHostKit;
-		};
-/* End XCSwiftPackageProductDependency section */
+
+
 	};
 	rootObject = 62EB889B2F935A6900D2526F /* Project object */;
 }
