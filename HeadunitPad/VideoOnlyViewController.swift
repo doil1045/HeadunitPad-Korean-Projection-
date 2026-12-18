@@ -6,7 +6,7 @@ final class VideoOnlyViewController: UIViewController {
     private var cursorSubscriptionId: UUID?
     private let cursorView: UIView = {
         let view = UIView(frame: CGRect(x: 0, y: 0, width: 18, height: 18))
-        view.backgroundColor = .systemBlue
+        view.backgroundColor = .blue
         view.layer.cornerRadius = 9
         view.layer.borderColor = UIColor.white.cgColor
         view.layer.borderWidth = 2
