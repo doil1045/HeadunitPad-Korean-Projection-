@@ -1,0 +1,36 @@
+name: iOS legacy build
+
+on:
+  push:
+    branches:
+      - ios12-legacy-port
+  pull_request:
+    branches:
+      - ios12-legacy-port
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode_16.4.app/Contents/Developer
+
+      - name: Install CocoaPods
+        run: |
+          sudo gem install cocoapods
+          pod install
+
+      - name: Build for iOS devices
+        run: |
+          xcodebuild \
+            -workspace HeadunitPad.xcworkspace \
+            -scheme HeadunitPad \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO \
+            build
