@@ -278,13 +278,14 @@ class Discovery {
             let name = String(cString: addr.pointee.ifa_name)
             print("Discovery: Checking interface: \(name)")
 
-            if name == "en0" || name == "en1" {
-                if addr.pointee.ifa_addr.pointee.sa_family == UInt8(AF_INET) {
+            if name == "en0" || name == "en1",
+               let socketAddress = addr.pointee.ifa_addr,
+               socketAddress.pointee.sa_family == UInt8(AF_INET) {
                     var hostname = [CChar](repeating: 0, count: Int(NI_MAXHOST))
 
                     let result = getnameinfo(
-                        addr.pointee.ifa_addr,
-                        socklen_t(addr.pointee.ifa_addr.pointee.sa_len),
+                        socketAddress,
+                        socklen_t(socketAddress.pointee.sa_len),
                         &hostname,
                         socklen_t(hostname.count),
                         nil,
@@ -306,7 +307,6 @@ class Discovery {
                             }
                         }
                     }
-                }
             }
             current = addr.pointee.ifa_next
         }
