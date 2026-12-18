@@ -532,7 +532,7 @@ class MainViewController: UIViewController {
 
         let alert = UIAlertController(
             title: "설정",
-            message: "Changes apply on next connection.\nMode: \(connectionMode)\nAuto reconnect: \(autoReconnect)\nOrientation: \(orientation)\nResolution: \(resolution)\nFPS: \(fps)\(fps != effectiveFps ? " (effective: \(effectiveFps))" : "")\nDPI: \(dpi)\(dpi != effectiveDpi ? " (effective: \(effectiveDpi))" : "")\nGPS: \(gpsSource)",
+            message: "변경 사항은 다음 연결부터 적용됩니다.\nMode: \(connectionMode)\nAuto reconnect: \(autoReconnect)\nOrientation: \(orientation)\nResolution: \(resolution)\nFPS: \(fps)\(fps != effectiveFps ? " (effective: \(effectiveFps))" : "")\nDPI: \(dpi)\(dpi != effectiveDpi ? " (effective: \(effectiveDpi))" : "")\nGPS: \(gpsSource)",
             preferredStyle: .actionSheet
         )
 
@@ -677,7 +677,7 @@ class MainViewController: UIViewController {
     private func presentDpiMenu() {
         let alert = UIAlertController(
             title: "DPI 설정",
-            message: "Enter custom DPI (\(ProjectionSettings.minDpi)-\(ProjectionSettings.maxDpi)).",
+            message: "사용자 지정 DPI 입력 (\(ProjectionSettings.minDpi)-\(ProjectionSettings.maxDpi)).",
             preferredStyle: .alert
         )
 
@@ -741,9 +741,9 @@ class MainViewController: UIViewController {
         let details = [
             "State: \(connectionManager.state.description)",
             "Status: \(connectionManager.statusDetail)",
-            "Device: \(device?.displayName ?? "Unknown")",
-            "IP: \(device?.ip ?? "Unknown")",
-            "Port: \(device?.port ?? 0)"
+            "기기: \(device?.displayName ?? "Unknown")",
+            "IP 주소: \(device?.ip ?? "Unknown")",
+            "포트: \(device?.port ?? 0)"
         ].joined(separator: "\n")
 
         let alert = UIAlertController(title: "연결 정보", message: details, preferredStyle: .alert)
@@ -829,12 +829,12 @@ extension MainViewController: ConnectionManagerDelegate {
 
     func connectionManager(_ manager: ConnectionManager, didDiscoverDevice device: DiscoveredDevice) {
         if manager.discoveredDevices.count == 1 {
-            statusLabel.text = "Found: \(device.displayName)"
+            statusLabel.text = "발견: \(device.displayName)"
             statusLabel.textColor = .blue
         }
 
         let alert = UIAlertController(title: "기기 발견",
-                                      message: "Would you like to connect to \(device.displayName)?",
+                                      message: "다음 기기에 연결할까요: \(device.displayName)?",
                                       preferredStyle: .alert)
 
         alert.addAction(UIAlertAction(title: "연결", style: .default) { [weak self] _ in
